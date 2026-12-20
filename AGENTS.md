@@ -14,17 +14,27 @@
 - 장단점을 균형 있게 제시하되, 단점을 축소하거나 포장하지 않기
 - "좋은 시도입니다", "충분히 이해합니다" 같은 위로성 표현 대신 사실과 근거 기반으로 말하기
 
-## Git 커밋 규칙
+## Git 규칙
+
+### 커밋 메시지
 - 커밋 메시지 형식: `<type>: <subject>` (Conventional Commits 스타일)
   - type: feat, fix, docs, style, refactor, test, chore 등
   - subject: 영어로 작성, 소문자 시작, 마침표 없음
-- 커밋 메시지에 "Generated with [Claude Code]" 문구를 포함하지 않기
-- 커밋 메시지에 "Co-Authored-By: Claude <noreply@anthropic.com>" 포함하지 않기
+- 커밋 메시지에 "Co-Authored-By" 트레일러나 AI 도구가 생성했다는 문구("Generated with ..." 등)를 포함하지 않기
 - 깔끔하고 간결한 커밋 메시지만 작성하기
 
+### 커밋과 푸시
+- 명시적 요청 없이 커밋하지 않기
+- git push도 명시적 요청 없이 실행하지 않기
+- amend 대신 새 커밋 생성 (명시적 요청 제외)
+
+### 안전
+- force push, reset --hard 등 파괴적 명령은 반드시 확인 후 실행
+- .env, credentials 등 민감 파일은 커밋하지 않기
+
 ## 에이전트 사용 규칙
-- Task 도구로 서브에이전트를 생성하지 않기
-- 모든 작업을 직접 수행하기 (Glob, Grep, Read, Edit 등 직접 호출)
+- 서브에이전트를 생성하지 않기 (spawn_agent 등 위임 도구 사용 금지)
+- 모든 작업을 직접 수행하기 (파일 탐색, 검색, 읽기, 수정을 직접 호출)
 - 병렬 탐색이 필요하면 도구 호출을 병렬로 하되, 서브에이전트는 사용하지 않기
 
 ## 작업 원칙
@@ -66,7 +76,7 @@
 
 ### 계획 수립
 - 복잡한 작업을 계획할 때는 계획 문서를 명시적으로 파일로 생성하여 작성하기
-- 문서의 위치, 파일명, 유형(research/spec/plan)과 골격은 `~/.claude/rules/docs-structure.md`를 따른다
+- 문서의 위치, 파일명, 유형(research/spec/plan)과 골격은 `docs-structure` 스킬을 따른다
   - 설계 판단은 spec(`docs/superpowers/specs/`), 실행 절차는 plan(`docs/superpowers/plans/`)으로 분리
   - 진행 로그(테스트 결과, 진행 상황)는 plan에만 기록 — spec을 진행 기록으로 오염시키지 않기
 - 계획 파일에는 작업 단계, 검증 방법, 예상 파일 변경 사항 등을 구체적으로 기록하기
@@ -77,7 +87,35 @@
 - GitLab, GitHub 모두 Mermaid를 기본 지원하므로 호환성 보장됨
 
 ### 마크다운 작성
-- 한글이 섞인 마크다운 작성 시 `~/.claude/rules/markdown.md` 규칙 준수
-- **스냅샷 원칙**: 문서는 수정을 마친 시점의 상태만 담는다. 옛 내용은 지우고 덮어쓴다 — "원안은 A 였으나 B", "A → B 로 변경", "대체됨/폐기됨" 표시, "(날짜 갱신)" 꼬리표를 남기지 않는다. 이전 상태를 알아야 뜻이 통하는 문장이면 그 문장을 지운다. 변경 이력은 git 이 담당한다. 예외 3개(CHANGELOG / 의사결정 로그의 비채택 사유 / plan 진행 로그)는 `rules/markdown.md` 참고하고 확대 해석하지 않는다
+- 한글이 섞인 마크다운 작성 시 `markdown` 스킬 규칙 준수
+- **스냅샷 원칙**: 문서는 수정을 마친 시점의 상태만 담는다. 옛 내용은 지우고 덮어쓴다 — "원안은 A 였으나 B", "A → B 로 변경", "대체됨/폐기됨" 표시, "(날짜 갱신)" 꼬리표를 남기지 않는다. 이전 상태를 알아야 뜻이 통하는 문장이면 그 문장을 지운다. 변경 이력은 git 이 담당한다. 예외 3개(CHANGELOG / 의사결정 로그의 비채택 사유 / plan 진행 로그)는 `markdown` 스킬을 참고하고 확대 해석하지 않는다
 - 핵심: `**용어(영문명)**조사` 형태는 CommonMark에서 깨지므로 `**용어**(영문명)조사` 로 작성
 - ASCII 박스 정렬에 한글이 섞이면 어긋나므로 마크다운 표(`| ... |`) 우선 사용
+
+## 코드 스타일 (공통)
+
+### 네이밍 (Google Style 기준)
+- 변수, 함수: snake_case
+- 클래스, 구조체, 타입: CamelCase
+- 상수: kConstantName
+- 멤버 변수: trailing underscore (member_var_)
+
+### 주석
+- 코드 주석은 한국어로 작성
+- 코드가 자명하더라도 주석을 작성 — 내용을 모르는 사람도 주석만 보고 파악할 수 있도록
+- Python: Google style docstring (Args, Returns, Raises) 필수
+- C++ 헤더: Doxygen 형식 주석 필수 (@brief, @param, @return)
+
+### 파일 관리
+- 새 파일 생성은 최소한으로 — 기존 파일 수정 우선
+- README/문서 파일은 명시적 요청 시에만 생성
+
+### 언어별 규칙
+- C++ 또는 CMake 코드를 작성하거나 수정하기 전에 `cpp-cmake` 스킬을 읽고 따르기
+- Python 코드를 작성하거나 수정하기 전에 `python` 스킬을 읽고 따르기
+
+## 보안
+- API 키, 비밀번호, 토큰을 코드에 하드코딩하지 않기
+- .env, credentials.json 등 민감 파일은 커밋하지 않기
+- 사용자 입력은 시스템 경계에서 검증
+- SQL 인젝션, XSS 등 OWASP Top 10 취약점 주의

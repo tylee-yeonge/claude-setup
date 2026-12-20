@@ -1,3 +1,8 @@
+---
+name: python
+description: Python 코드를 작성, 수정, 리뷰할 때 따르는 스타일 규칙. Google Python Style과 Black(line-length 88) 기준으로 한국어 docstring, type hints, import 위치와 순서를 정한다.
+---
+
 # Python (Google Style + Black Formatter)
 
 ## 포맷터

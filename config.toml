@@ -1,0 +1,8 @@
+# Codex 사용자 설정 (~/.codex/config.toml)
+
+# 추론 강도
+model_reasoning_effort = "xhigh"
+
+# 승인이 필요한 요청은 자동 검토기가 먼저 판단한다
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"

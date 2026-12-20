@@ -1,3 +1,8 @@
+---
+name: cpp-cmake
+description: C++ 또는 CMake 코드를 작성, 수정, 리뷰할 때 따르는 스타일 규칙. Google C++ Style 기반에 4칸 들여쓰기, Allman 중괄호, 한국어 Doxygen 주석, C++17, CMake 관례를 정한다.
+---
+
 # C++ / CMake (Google C++ Style 기반)
 
 ## Google Style과 다른 점

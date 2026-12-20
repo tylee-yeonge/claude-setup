@@ -3,7 +3,16 @@
 
 # 추적할 파일만 허용
 !.gitignore
-!CLAUDE.md
-!settings.json
+!AGENTS.md
+!config.toml
 !rules/
-!rules/**
+!rules/default.rules
+!skills/
+!skills/cpp-cmake/
+!skills/cpp-cmake/**
+!skills/docs-structure/
+!skills/docs-structure/**
+!skills/markdown/
+!skills/markdown/**
+!skills/python/
+!skills/python/**
