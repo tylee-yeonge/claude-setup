@@ -24,6 +24,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
 ### Added
 
 - `settings.json`의 `modelSettings`: 모델별 설정이다. 모델 10개에 `autoCompactWindow`를 `1000000`으로 둔다. `claude-fable-5-2`와 `claude-opus-5-5`에는 `effortLevel`을 `xhigh`로 둔다
@@ -49,5 +51,6 @@
 - 태그 생성 워크플로 `.github/workflows/tag-release.yml`: `CHANGELOG.md`가 바뀐 푸시에서 버전 태그를 만든다
 - `CHANGELOG.md`와 버전 태그 `claude-code-v1.0.0`
 
-[Unreleased]: https://github.com/tylee-yeonge/claude-setup/compare/claude-code-v1.0.0...claude-code
+[Unreleased]: https://github.com/tylee-yeonge/claude-setup/compare/claude-code-v1.1.0...claude-code
+[1.1.0]: https://github.com/tylee-yeonge/claude-setup/compare/claude-code-v1.0.0...claude-code-v1.1.0
 [1.0.0]: https://github.com/tylee-yeonge/claude-setup/releases/tag/claude-code-v1.0.0
