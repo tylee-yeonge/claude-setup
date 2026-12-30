@@ -1,0 +1,31 @@
+# CHANGELOG.md가 바뀐 푸시가 오면 맨 위 버전으로 태그를 만든다.
+# 태그 이름: <브랜치>-v<버전> (예: claude-code-v1.0.0)
+name: Tag release
+
+on:
+  push:
+    branches: [claude-code, codex]
+    paths: [CHANGELOG.md]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create tag from CHANGELOG version
+        run: |
+          # 맨 위 "## [x.y.z]" 제목에서 버전을 읽는다 ([Unreleased]는 건너뛴다)
+          version=$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+(?=\])' CHANGELOG.md)
+          tag="${GITHUB_REF_NAME}-v${version}"
+          # 같은 태그가 이미 있으면 끝낸다
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null; then
+            echo "${tag} already exists"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${tag}" -m "${GITHUB_REF_NAME} v${version}"
+          git push origin "${tag}"
