@@ -24,6 +24,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- `settings.json`의 `modelSettings`: 모델별 설정이다. 모델 10개에 `autoCompactWindow`를 `1000000`으로 둔다. `claude-fable-5-2`와 `claude-opus-5-5`에는 `effortLevel`을 `xhigh`로 둔다
+- `settings.json`의 `agentPushNotifEnabled`: 값은 `true`다
+
+### Changed
+
+- `settings.json`의 `model`: `opus[1m]`에서 `fable`로 바꾼다
+
 ## [1.0.0] - 2026-12-30
 
 첫 버전이다. 이 시점에 브랜치가 담은 설정 전체를 적는다.
