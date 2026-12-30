@@ -49,6 +49,7 @@ spec/plan 분리 원칙:
 
 - 본문은 한국어. 코드 블록, 명령어, 식별자, 커밋 메시지는 영어
 - `~/.claude/rules/markdown.md` 규칙(bold 인접 조사, Mermaid, 표 우선) 준수. 이모지 금지
+- 말투, 시각화, 문서 유형별 쉬운 도입 위치는 `~/.claude/rules/writing-style.md`를 따른다
 
 ## spec 골격
 
