@@ -4,6 +4,7 @@
 # 추적할 파일만 허용
 !.gitignore
 !CLAUDE.md
+!CHANGELOG.md
 !settings.json
 !rules/
 !rules/**
