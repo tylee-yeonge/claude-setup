@@ -12,14 +12,15 @@
 
 - 태그 이름은 `codex-v<MAJOR>.<MINOR>.<PATCH>`다. annotated 태그로 만든다.
 - `claude-code` 브랜치는 `claude-code-v<MAJOR>.<MINOR>.<PATCH>` 태그로 버전을 따로 센다.
+- 태그는 `.github/workflows/tag-release.yml` 워크플로가 만든다. `CHANGELOG.md`가 바뀐 푸시가 오면 워크플로가 맨 위 버전 제목을 읽는다. 같은 태그가 이미 있으면 워크플로는 태그를 만들지 않는다.
 
 릴리스 절차:
 
 1. `[Unreleased]`의 항목을 새 버전 제목 아래로 옮긴다.
 2. 파일 끝의 비교 링크를 새 태그 이름으로 고친다.
 3. 변경을 커밋한다.
-4. 그 커밋에 태그를 만든다.
-5. 브랜치와 태그를 푸시한다.
+4. 브랜치를 푸시한다.
+5. GitHub Actions의 `Tag release` 실행 결과를 확인한다. 워크플로가 푸시한 커밋에 태그를 만든다.
 
 ## [Unreleased]
 
@@ -36,6 +37,7 @@
 - 문서 설명 방식 스킬 `skills/writing-style/`: 쉬운 도입(ELI5)과 정확한 본문(ASD-STE100 기반)의 조합, 시각화 규칙, 문서 유형별 고정 뼈대, 상세도 세 단계
 - 실행 설정 `config.toml`: 추론 강도, 승인 정책, 승인 검토기
 - 명령 실행 승인 정책 `rules/default.rules`: `docker exec` 사전 허용
+- 태그 생성 워크플로 `.github/workflows/tag-release.yml`: `CHANGELOG.md`가 바뀐 푸시에서 버전 태그를 만든다
 - `CHANGELOG.md`와 버전 태그 `codex-v1.0.0`
 
 [Unreleased]: https://github.com/tylee-yeonge/claude-setup/compare/codex-v1.0.0...codex

@@ -3,6 +3,8 @@
 
 # 추적할 파일만 허용
 !.gitignore
+!.github/
+!.github/**
 !AGENTS.md
 !CHANGELOG.md
 !config.toml
