@@ -1,4 +1,4 @@
-# claude-setup
+# llm-setup
 
 AI 코딩 에이전트의 전역 설정을 도구별 브랜치로 관리하는 저장소다. `main` 브랜치에는 이 안내 문서만 있고, 실제 설정 파일은 도구별 브랜치에 있다.
 
@@ -34,7 +34,7 @@ Codex의 `rules/`는 명령 실행 승인 정책(`.rules`) 폴더다. 지침 문
 ```bash
 mkdir -p ~/.claude && cd ~/.claude
 git init
-git remote add origin https://github.com/tylee-yeonge/claude-setup.git
+git remote add origin https://github.com/tylee-yeonge/llm-setup.git
 git fetch origin claude-code
 git switch claude-code
 ```
@@ -44,7 +44,7 @@ git switch claude-code
 ```bash
 mkdir -p ~/.codex && cd ~/.codex
 git init
-git remote add origin https://github.com/tylee-yeonge/claude-setup.git
+git remote add origin https://github.com/tylee-yeonge/llm-setup.git
 git fetch origin codex
 git switch codex
 ```
