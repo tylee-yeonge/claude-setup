@@ -3,6 +3,10 @@
 # 추론 강도
 model_reasoning_effort = "xhigh"
 
+# 컨텍스트 창 크기(토큰). 모델의 최대 창 크기보다 크면 Codex가 최대 창 크기를 쓴다
+# 자동 압축은 창 크기의 90%에서 시작한다
+model_context_window = 1000000
+
 # 승인이 필요한 요청은 자동 검토기가 먼저 판단한다
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
