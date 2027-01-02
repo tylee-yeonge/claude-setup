@@ -24,6 +24,14 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-02
+
+`claude-code` 브랜치 1.1.0에 대응하는 버전이다.
+
+### Added
+
+- `config.toml`의 `model_context_window`: 컨텍스트 창 크기(토큰 수)다. 값은 `1000000`이다. `claude-code` 브랜치의 `autoCompactWindow` 값 `1000000`에 대응한다. 이 값이 모델의 최대 창 크기보다 크면 Codex는 최대 창 크기를 쓴다. Codex는 창 크기의 90%에서 자동 압축을 시작한다
+
 ## [1.0.0] - 2026-12-30
 
 첫 버전이다. 이 시점에 브랜치가 담은 설정 전체를 적는다.
@@ -40,5 +48,6 @@
 - 태그 생성 워크플로 `.github/workflows/tag-release.yml`: `CHANGELOG.md`가 바뀐 푸시에서 버전 태그를 만든다
 - `CHANGELOG.md`와 버전 태그 `codex-v1.0.0`
 
-[Unreleased]: https://github.com/tylee-yeonge/claude-setup/compare/codex-v1.0.0...codex
+[Unreleased]: https://github.com/tylee-yeonge/claude-setup/compare/codex-v1.1.0...codex
+[1.1.0]: https://github.com/tylee-yeonge/claude-setup/compare/codex-v1.0.0...codex-v1.1.0
 [1.0.0]: https://github.com/tylee-yeonge/claude-setup/releases/tag/codex-v1.0.0
